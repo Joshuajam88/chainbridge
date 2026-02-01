@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard | ChainBridge</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<!-- MOBILE TOP BAR -->
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <h1>ChainBridge</h1>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo">ChainBridge</div>
+
+  <nav>
+    <a href="./dashboard.html">🏠 Dashboard</a>
+    <a href="#">💼 Wallet</a>
+    <a href="../Live-market/live-market.html">📈 Trade</a>
+    <a href="../transaction/transaction.html">📜 Transactions</a>
+    <a href="../settings/setting.html">⚙ Settings</a>
+    <a href="#">🚪 Logout</a>
+  </nav>
+</aside>
+
+<!-- OVERLAY (MOBILE) -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+  <h2>Welcome Back 👋</h2>
+  <p>This is your crypto dashboard.</p>
+
+  <div class="cards">
+    <div class="card">Total Balance<br><strong>$12,540</strong></div>
+    <div class="card">BTC<br><strong>0.054</strong></div>
+    <div class="card">ETH<br><strong>1.32</strong></div>
+  </div>
+</main>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
+

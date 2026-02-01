@@ -1,0 +1,501 @@
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body, html {
+  background-color: #0d1117;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+#tradingview_chart {
+  height: 500px;
+  width: 100%;
+}
+
+/* LAYOUT */
+.trade-layout {
+  display: grid;
+  grid-template-columns: 3fr 1.5fr;
+  gap: 20px;
+}
+
+/* PANEL */
+.trade-panel {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.account-toggle {
+  display: flex;
+  margin-bottom: 15px;
+}
+
+.account-toggle button {
+  flex: 1;
+  padding: 10px;
+  background: #0f172a;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.account-toggle .active {
+  background: #2563eb;
+}
+
+.balance {
+  margin-bottom: 10px;
+}
+
+.trade-panel input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: none;
+}
+/* .trade-panel input {
+  margin-bottom: 10px;
+} */
+
+.trade-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.buy {
+  background: #22c55e;
+  color: black;
+}
+
+.sell {
+  background: #ef4444;
+  color: white;
+}
+
+.trade-buttons button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.trade-log {
+  margin-top: 15px;
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .trade-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #tradingview_chart {
+    height: 350px;
+  }
+}
+
+
+/* HEADER */
+header {
+    width: 100%;
+    padding: 20px;
+    background: #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ccc;
+}
+
+.login-btn {
+    padding: 8px 20px;
+    background: #2563eb;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* PARTICLE CANVAS */
+#particle-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* HERO SECTION */
+.hero {
+  height: 100vh;
+  /* background: linear-gradient(135deg, #1e3a8a, #2563eb, #0d1117); */
+  background: url("../image/getstarted-img.jpg");
+  background-size: 300% 300%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: gradientShift 12s ease-in-out infinite;
+  padding: 20px;
+  text-align: center;
+}
+
+@keyframes gradientShift {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.btn {
+  background-color: #fff;
+  color: #2563eb;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.btn:hover {
+  background-color: #1e3a8a;
+  color: #fff;
+}
+
+/* ABOUT SECTION */
+.about {
+  padding: 80px 20px;
+  text-align: center;
+}
+.about h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+.about p {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  color: #cbd5e1;
+}
+
+/* HOW IT WORKS */
+.how-it-works {
+  padding: 80px 20px;
+  text-align: center;
+}
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding-top: 50px;
+}
+.step {
+  background: #1f2937;
+  padding: 30px;
+  width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.8s ease;
+}
+.step.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FEATURES */
+.features {
+  padding: 80px 20px;
+  text-align: center;
+}
+.feature-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding-top: 50px;
+}
+.card {
+  background-color: #1e293b;
+  padding: 30px;
+  width: 260px;
+  border-radius: 15px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.4);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.8s ease;
+}
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SUPPORTED CRYPTO */
+.supported-crypto {
+  padding: 80px 20px;
+  text-align: center;
+}
+.crypto-icons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+.crypto-icons span {
+  font-size: 1.5rem;
+  padding: 10px 20px;
+  background: #111827;
+  border-radius: 10px;
+  border: 1px solid #2563eb;
+}
+
+/* MARKET SECTION */
+.market {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#searchCoin {
+  padding: 12px;
+  width: 280px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+/* CRYPTO GRID */
+.crypto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.crypto-card {
+  background: #0f172a;
+  border: 1px solid #2563eb;
+  padding: 25px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.crypto-card:hover {
+  transform: scale(1.05);
+}
+
+.up { color: #22c55e; }
+.down { color: #ef4444; }
+
+/* TRADE MODAL */
+.trade-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.trade-content {
+  background: #020617;
+  width: 90%;
+  max-width: 1000px;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.close {
+  float: right;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+
+
+/* PRICING SECTION */
+.pricing {
+  padding: 80px 20px;
+  text-align: center;
+}
+.price-cards {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-top: 50px;
+}
+.price-card {
+  background: #1f2937;
+  width: 280px;
+  padding: 40px;
+  border-radius: 15px;
+  border: 2px solid #2563eb;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.8s;
+}
+.price-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.price-card ul {
+  list-style: none;
+  margin-top: 20px;
+}
+.price-card li {
+  margin: 10px 0;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  padding: 80px 20px;
+  text-align: center;
+}
+.testimony-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding-top: 50px;
+}
+.testimony {
+  background: #1e293b;
+  padding: 30px;
+  width: 350px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.8s;
+}
+.testimony.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FAQ */
+.faq {
+  padding: 80px 20px;
+}
+.faq-box {
+  background: #1f2937;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 900px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.8s ease;
+}
+.faq-box.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* CTA SECTION */
+.cta {
+  padding: 80px 20px;
+  text-align: center;
+  background: #111827;
+}
+.cta h2 {
+  font-size: 2.5rem;
+}
+.cta p {
+  padding-bottom: 30px;
+  padding-top: 10px;
+}
+.cta .btn {
+  margin-top: 100px;
+}
+
+/* FOOTER */
+.footer {
+  background: #0f172a;
+  padding: 20px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+  .hero-content h1 { font-size: 2.5rem; }
+  .steps, .feature-cards { 
+    flex-direction: column;
+    align-items: center;
+    overflow-inline: hidden; 
+  }
+  .crypto-icons{
+    display: inline-flex;
+  }
+  
+      nav {
+        display: none;
+        flex-direction: column;
+        background: #111;
+        padding: 20px;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+}

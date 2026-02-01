@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fund Wallet</title>
+  <style>
+    body {
+      background:#020617;
+      color:white;
+      font-family:Arial;
+      padding:30px;
+    }
+    form {
+      max-width:400px;
+      margin:auto;
+      background:#0f172a;
+      padding:20px;
+      border-radius:10px;
+    }
+    input,button {
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+    }
+    button {
+      background:#22c55e;
+      border:none;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<form id="fundForm">
+  <h2>Fund Wallet</h2>
+  <input type="number" placeholder="Amount" required />
+  <input type="file" required />
+  <button type="submit">Submit for Verification</button>
+</form>
+
+<script src="fund-wallet.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+body {
+  background:#020617;
+  color:white;
+  margin:0;
+  font-family:Arial, sans-serif;
+}
+
+header {
+  padding:15px;
+  text-align:center;
+  border-bottom:1px solid #1e293b;
+}
+
+.layout {
+  display:flex;
+  height:calc(100vh - 60px);
+}
+
+.market-list {
+  width:260px;
+  background:#0f172a;
+  overflow-y:auto;
+  border-right:1px solid #1e293b;
+}
+
+.market-item {
+  padding:15px;
+  cursor:pointer;
+  border-bottom:1px solid #1e293b;
+}
+
+.market-item:hover {
+  background:#020617;
+}
+
+.chart-area {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+#chart {
+  flex:1;
+}
+
+.trade-panel {
+  display:flex;
+  gap:10px;
+  padding:15px;
+  background:#0f172a;
+}
+
+.trade-panel button {
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#22c55e;
+  font-weight:bold;
+}
+
+.trade-panel .sell {
+  background:#ef4444;
+}
+
+@media (max-width:768px) {
+  .layout {
+    flex-direction:column;
+  }
+  .market-list {
+    width:100%;
+    height:200px;
+  }
+}

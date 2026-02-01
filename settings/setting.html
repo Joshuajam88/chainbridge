@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings | ChainBridge</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+<header>
+  <h1>Account Settings</h1>
+</header>
+
+<div class="container">
+
+  <!-- PROFILE -->
+  <section class="card">
+    <h2>Profile Information</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="email" placeholder="Email">
+    <button onclick="saveProfile()">Save Changes</button>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="card">
+    <h2>Security</h2>
+    <input type="password" id="password" placeholder="New Password">
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    <button onclick="changePassword()">Update Password</button>
+  </section>
+
+  <!-- WALLET -->
+  <section class="card">
+    <h2>Wallet Preferences</h2>
+    <p>Status: <span id="walletStatus">Inactive</span></p>
+    <button onclick="requestActivation()">Request Wallet Activation</button>
+  </section>
+
+  <!-- ACCOUNT MODE -->
+  <section class="card">
+    <h2>Trading Mode</h2>
+    <select id="accountMode">
+      <option value="demo">Demo Account</option>
+      <option value="real">Real Account</option>
+    </select>
+    <button onclick="switchMode()">Apply Mode</button>
+  </section>
+
+  <!-- NOTIFICATIONS -->
+  <section class="card">
+    <h2>Notifications</h2>
+    <label>
+      <input type="checkbox" id="emailNotif"> Email Notifications
+    </label>
+    <label>
+      <input type="checkbox" id="tradeNotif"> Trade Alerts
+    </label>
+    <button onclick="saveNotifications()">Save Preferences</button>
+  </section>
+
+</div>
+
+<script src="settings.js"></script>
+</body>
+</html>

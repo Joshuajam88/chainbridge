@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChainBridge - Crypto Wallet & Exchange</title>
+  <link rel="stylesheet" href="getstarted.css">
+</head>
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script src="script.js"></script>
+<body>
+<section><a href="../Dashboard/dashboard.html"></a></section>
+<canvas id="particle-canvas"></canvas>
+
+    <header>
+        <div class="logo">ChainBridge</div>
+        <nav id="nav">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="../contact/contact.html">Contact</a>
+            <a href="../Auth/Login.html"><button class="login-btn">Login</button></a>
+            <a href="../Auth/Signup.html"><button class="login-btn">Signup</button></a>
+        </nav>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    </header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Next-Gen Crypto Wallet & Activation</h1>
+    <p>Secure, fast, and reliable crypto transactions built for modern finance. Buy, sell, store, and transfer cryptocurrencies with ease.</p>
+    <a href="../Auth/Signup.html" class="btn">Get Plugged In</a>
+  </div>
+</section>
+
+<section class="about">
+  <h2>About ChainBridge</h2>
+  <p>
+    ChainBridge is a modern crypto platform designed to give users full control over their digital assets. Our mission is to make crypto simple, accessible, and secure for everyone. 
+    Whether you are an experienced trader or a beginner, ChainBridge provides the tools needed to manage your crypto portfolio with confidence.
+  </p>
+</section>
+
+<section class="how-it-works">
+  <h2>How ChainBridge Works</h2>
+  <div class="steps">
+    <div class="step fade-in">
+      <h3>1. Create Your Secure Wallet</h3>
+      <p>Register in seconds and instantly get a secure, encrypted crypto wallet.</p>
+    </div>
+    <div class="step fade-in">
+      <h3>2. Fund & Manage Assets</h3>
+      <p>Deposit funds, manage balances, and monitor your portfolio in real-time.</p>
+    </div>
+    <div class="step fade-in">
+      <h3>3. Transfer or Withdraw</h3>
+      <p>Send crypto internally for free or withdraw externally with blockchain confirmation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Core Features</h2>
+  <div class="feature-cards">
+    <div class="card fade-in">
+      <h3>Multi-Crypto Wallet</h3>
+      <p>Store BTC, ETH, BNB, USDT and more in a secure, encrypted environment.</p>
+    </div>
+    <div class="card fade-in">
+      <h3>Internal Off-Chain Transfers</h3>
+      <p>Send and receive tokens instantly with zero gas fees.</p>
+    </div>
+    <div class="card fade-in">
+      <h3>Live Transaction Tracking</h3>
+      <p>Monitor every transaction in real-time with blockchain-like transparency.</p>
+    </div>
+    <div class="card fade-in">
+      <h3>24/7 Support</h3>
+      <p>Our support team is always available to assist you anytime.</p>
+    </div>
+  </div>
+</section>
+
+<section class="supported-crypto">
+  <h2>Supported Cryptocurrencies</h2>
+  <p>ChainBridge supports a wide range of blockchain assets.</p>
+  <div class="crypto-icons">
+    <span>BTC</span>
+    <span>ETH</span>
+    <span>BNB</span>
+    <span>USDT</span>
+    <span>SOL</span>
+  </div>
+</section>
+
+<!-- <section class="live-crypto">
+  <h2>Live Crypto Market</h2>
+
+  <div class="crypto-grid" id="cryptoGrid">
+    <div class="crypto-card">
+      <span>Loading prices...</span>
+    </div>
+  </div>
+</section> -->
+
+
+<!-- LIVE CRYPTO -->
+<section class="market">
+  <h2>Live Crypto Market</h2>
+
+  <input
+    type="text"
+    id="searchCoin"
+    placeholder="Search cryptocurrency..."
+  />
+
+  <div class="crypto-grid" id="cryptoGrid"></div>
+</section>
+
+<!-- LIVE TRADE MODAL
+<div class="trade-modal" id="tradeModal">
+  <div class="trade-content">
+    <span class="close" onclick="closeTrade()">×</span>
+    <h3 id="tradeTitle"></h3>
+
+    <!-TradingView Widget -->
+    <!-- <div id="tradingview_chart"></div>
+  </div>
+</div>  -->
+
+<div class="trade-modal" id="tradeModal">
+  <div class="trade-content">
+
+    <span class="close" onclick="closeTrade()">×</span>
+
+    <h3 id="tradeTitle"></h3>
+
+    <div class="trade-layout">
+
+      <!-- CHART -->
+      <div id="tradingview_chart"></div>
+
+      <!-- TRADE PANEL -->
+      <div class="trade-panel">
+
+        <div class="account-toggle">
+          <button onclick="setAccount('demo')" id="demoBtn" class="active">
+            Demo
+          </button>
+          <button onclick="setAccount('real')" id="realBtn">
+            Real
+          </button>
+        </div>
+
+        <p class="balance">
+          Balance: <span id="balance">$10,000</span>
+        </p>
+
+        <!-- <input type="number" id="amount" placeholder="Amount ($)" /> -->
+        
+        <input type="number" id="amount" placeholder="Amount ($)" />
+
+        <input type="number" id="stopLoss" placeholder="Stop Loss Price" />
+        <input type="number" id="takeProfit" placeholder="Take Profit Price" />
+
+
+        <div class="trade-buttons">
+          <button class="buy" onclick="placeTrade('buy')">Buy</button>
+          <button class="sell" onclick="placeTrade('sell')">Sell</button>
+        </div>
+
+        <div class="trade-log" id="tradeLog"></div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<section class="pricing">
+  <h2>Our Pricing</h2>
+  <div class="price-cards">
+    <div class="price-card fade-in">
+      <h3>Basic</h3>
+      <p>$0 / month</p>
+      <ul>
+        <li>Secure Wallet</li>
+        <li>Free Internal Transfers</li>
+        <li>Real-time Dashboard</li>
+      </ul>
+    </div>
+    <div class="price-card premium fade-in">
+      <h3>Premium</h3>
+      <p>$50 / month</p>
+      <ul>
+        <li>Everything in Basic</li>
+        <li>External Withdrawals</li>
+        <li>Priority Support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2>What Users Say</h2>
+  <div class="testimony-container">
+    <div class="testimony fade-in">
+      <p>"ChainBridge is the fastest and most reliable crypto wallet I’ve used. Highly recommended!"</p>
+      <h4>— David U.</h4>
+    </div>
+    <div class="testimony fade-in">
+      <p>"I love the instant transfers. Zero fees and smooth experience!"</p>
+      <h4>— Sarah A.</h4>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-box fade-in">
+    <h3>Is ChainBridge secure?</h3>
+    <p>Yes, your wallet is protected with encryption, hashing, and secure authentication protocols.</p>
+  </div>
+
+  <div class="faq-box fade-in">
+    <h3>Can I withdraw to external wallets?</h3>
+    <p>Yes, but external withdrawals require network fees and verification.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to Get Started?</h2>
+  <p>Create your account in less than 2 minutes.</p>
+  <a href="../Auth/Signup.html" class="btn">Create Account Now</a>
+</section>
+
+<footer class="footer">
+  <p>&copy; 2026 ChainBridge. All rights reserved.</p>
+</footer>
+
+<script src="getstarted.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>

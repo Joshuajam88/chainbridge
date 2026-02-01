@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wallet Activation | ChainBridge</title>
+  <link rel="stylesheet" href="wallet-activation.css">
+</head>
+<body>
+
+<section class="activation-container">
+
+  <h1>Activate Your ChainBridge Wallet</h1>
+  <p class="subtitle">
+    Your ChainBridge wallet allows you to trade and manage assets within our platform.
+  </p>
+
+  <div class="wallet-card">
+    <h2>Wallet Status</h2>
+
+    <p>
+      <strong>Demo Wallet:</strong>
+      <span class="active">Active</span>
+    </p>
+
+    <p>
+      <strong>Real Wallet:</strong>
+      <span id="realStatus" class="inactive">Not Activated</span>
+    </p>
+  </div>
+
+  <div class="info-box">
+    <h3>How Activation Works</h3>
+    <ul>
+      <li>This is a <strong>platform wallet</strong>, not a blockchain wallet</li>
+      <li>No private keys or seed phrases are required</li>
+      <li>Activation enables trading & withdrawals</li>
+      <li>Admin approval may be required</li>
+    </ul>
+  </div>
+
+  <button id="activateBtn">Request Wallet Activation</button>
+
+  <p id="message"></p>
+
+</section>
+
+<script src="wallet-activation.js"></script>
+</body>
+</html>

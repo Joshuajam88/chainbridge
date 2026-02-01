@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Market | ChainBridge</title>
+  <link rel="stylesheet" href="live-market.css">
+</head>
+<body>
+
+<header>
+  <h1>Live Crypto Market</h1>
+</header>
+
+<div class="layout">
+
+  <!-- MARKET LIST -->
+  <aside class="market-list" id="marketList"></aside>
+
+  <!-- CHART AREA -->
+  <main class="chart-area">
+    <div id="chart"></div>
+
+    <div class="trade-panel">
+      <button onclick="buy()">BUY</button>
+      <button class="sell" onclick="sell()">SELL</button>
+    </div>
+  </main>
+
+</div>
+
+<script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+<script src="live-market.js"></script>
+</body>
+</html>
